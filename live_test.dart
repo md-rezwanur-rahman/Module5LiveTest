@@ -1,57 +1,52 @@
+import 'dart:math';
 main(){
-student rakib = student('Rakib', 05);
-rakib.displayInfo();
-Teacher Rahim = Teacher('Rahim', 'Math');
-Circel c = Circel(2.2);
-c.setArea=c.area();
-print(c.getArea);
-
-
+Student sadat = Student('Sadat Prodhan', 48);
+sadat.displayInfo();
+Teacher sajib = Teacher('Sajib Islam', 'Math');
+Circle C = Circle(5);
+C.setVale=C.radious;
+print('Total Area: ${C.getValue}');
 }
-
-
-
-class student{
+class Student{
   String name;
   int roll;
-  student(this.name,this.roll);
+  Student(this.name,this.roll);
   displayInfo(){
-    print('Student Name: $name \n Student Roll: $roll');
+    print('Student Name: $name\nRoll:$roll');
   }
-
 }
 class Person{
-  String name;
-  Person(this.name);
+  String nmae;
+  Person(this.nmae);
 }
 
 class Teacher extends Person{
   String subject;
-  Teacher(super.name,this.subject){
-    print('Name of the teacher:$name\n Subject:$subject');
+  Teacher(super.nmae,this.subject){
+    print('Teacher Name: $nmae\nSubject:$subject');
   }
 }
-abstract class Shape {
-  double tarea=0;
+
+abstract class Shape{
+  double tarea;
   Shape(this.tarea);
-  double area();
-  set setArea(double value);
-  double get getArea;
-
+  double area(double parameter);
+  set setVale(double v);
+  get getValue;
 }
-class Circel implements Shape{
+class Circle implements Shape{
+  double radious;
+  Circle(this.radious);
   @override
   double tarea=0;
-  double radious;
-  Circel(this.radious);
-  double area() {
-    return 3.14*radious*radious;
+  @override
+  double area(double radious) {
+    return 3.14*pow(radious, 2);
   }
   @override
-  set setArea(double value) {
-    tarea=value;
+  set setVale(double rad) {
+    tarea=area(rad);
   }
   @override
-  double get getArea => tarea;
-
+  get getValue => tarea;
 }
