@@ -1,10 +1,11 @@
-
 main(){
 student rakib = student('Rakib', 05);
 rakib.displayInfo();
 Teacher Rahim = Teacher('Rahim', 'Math');
-Circel a = Circel(2.2);
-a.getArea();
+Circel c = Circel(2.2);
+c.setArea=c.area();
+print(c.getArea);
+
 
 }
 
@@ -33,33 +34,24 @@ class Teacher extends Person{
 abstract class Shape {
   double tarea=0;
   Shape(this.tarea);
-  area(a){
-    return a;
-  }
-  set setAre(double value){
-    tarea=area(value);
-  }
-  get getArea{
-    print('Total area $tarea');
-  }
+  double area();
+  set setArea(double value);
+  double get getArea;
 
 }
 class Circel implements Shape{
   @override
-  double tarea = 0;
-  Circel(this.tarea);
-  @override
-  double area(radious) {
+  double tarea=0;
+  double radious;
+  Circel(this.radious);
+  double area() {
     return 3.14*radious*radious;
   }
   @override
-  // TODO: implement getArea
-  get getArea{
-    print('Total Area:$tarea');
+  set setArea(double value) {
+    tarea=value;
   }
   @override
-  set setAre(double value) {
-    // TODO: implement setAre
-    tarea = area(value);
-  }
+  double get getArea => tarea;
+
 }
